@@ -9,13 +9,13 @@ The following factors should be considered:
 * Global shutter or rolling shutter
 * Strobe signal output
 * Pixel size / sensor size / sensitivity
-* Hardware strobe output and global clear input
-* Optics
 * Colour or mono
+* CMOS vs CCD
+* Optics
 
 ## Rolling Shutter
 The more common and cheaper cameras use a rolling shutter.  This means that each line in turn is cleared/zeroed, then collects light (exposure) for a set period, then gets read back.  This means that each line is in a different state of light integration.  A good explanation can be found [here](https://picamera.readthedocs.io/en/release-1.13/fov.html#theory-of-operation), under "exposure time".  If strobe illumination is used in an otherwise dark environment, this would result in an image that is part lit and part dark.  There are ways to make strobe lighting work with rolling shutters:
-* Some camera boards, such as the Arducam B0031 with OV5642 sensor feature a global reset input (FSIN).  This will clear all lines simultaneously and start exposure of the whole image.  A strobe can then be fired during this frame and the image collected with the rolling shutter during the next frame.  This would require an external circuit to manage the global reset input and strobe timing.  This method requires two frames per image.  One for exposure, the next for reading back.
+* Some camera boards, such as the Arducam B0031 with OV5642 sensor feature a global reset input (FREX).  This will clear all lines simultaneously and start exposure of the whole image.  A strobe can then be fired during this frame and the image collected with the rolling shutter during the next frame.  This would require an external circuit to manage the global reset input and strobe timing.  This method requires two frames per image.  One for exposure, the next for reading back.
 * Long exposure times.  Allow the rolling shutter to clear an entire frame, fire the strobe, then collect the image during the next rolling shutter.  Similarly, this requires two frames per image.  The camera exposure time setting has to be at least the time required to read back an entire frame plus the illumination time of the strobe.
 
 ## Global Shutter
@@ -27,3 +27,13 @@ Some camera boards such as the Arducam B0031 with OV5642 sensor and Arducam B016
 Alternatively, the Raspberry Pi can be configured to output a strobe signal on a GPIO pin, but this relies on the operating system and its ability to service the camera interrupt.  The characteristics of this signal can be interrogated using a logic analyzer and a decision made on its limitations and suitability.  An additional microprocessor can be used to control the timing of the strobe as required, based either on a hardware strobe output from a sensor or from the interrupt-driven Raspberry Pi output.  The microprocessor may feature an algorithm to clean up the Raspberry Pi-derived signal to produce more consistent strobe timing.
 
 ## Pixel Size / Sensor Size / Sensitivity
+The camera sensor determines how much light it collects in a given exposure time.  Generally, the bigger the sensor and/or pixel size, the more light can be collected in a fixed time and thus the more sensitive the sensor will be and the sharper the image will be when capturing fast motion.  Given that the physical space between pixels does not collect light, having more pixels reduces the sensitivity of a sensor.  Therefore the ideal camera for this application will likely be lower resolution and stronger optics are required to compensate.
+
+## Colour or Mono
+For argument sake, a colour sensor pixel effectively consists of three pixels, which increases the surface area of the dead space between light collecting area (as described above).  Each of the three colours further collect only a narrow frequency range or light energy.  These two factors mean that colour sensors are generally less sensitive than mono sensors.
+
+## CMOS vs CCD
+CMOS and CCD are two different image sensor technologies.  CCD produces better images, but CMOS is cheaper and much more common.
+
+## Optics
+We will be using microscope objectives.  The regular, short focal length and wide field of view optics that come with, or are compatible with, most budget Raspberry Pi cameras will be inadequate in the final product.  However, they are good for development and testing on a desk.
