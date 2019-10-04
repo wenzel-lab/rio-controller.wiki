@@ -11,3 +11,6 @@ https://www.raspberrypi.org/documentation/configuration/pin-configuration.md
 * Make sure you have the Device Tree compiler installed: "sudo apt-get install device-tree-compiler".
 * Go to location of your dt-blob.dts and run "sudo dtc -I dts -O dtb -o /boot/dt-blob.bin dt-blob.dts.".
 * Reboot
+
+Install Python SPI library:
+https://www.raspberrypi-spy.co.uk/2014/08/enabling-the-spi-interface-on-the-raspberry-pi/
