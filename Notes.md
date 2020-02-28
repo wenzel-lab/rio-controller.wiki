@@ -14,3 +14,9 @@ https://www.raspberrypi.org/documentation/configuration/pin-configuration.md
 
 Install Python SPI library:
 https://www.raspberrypi-spy.co.uk/2014/08/enabling-the-spi-interface-on-the-raspberry-pi/
+
+Vimba:
+* Download Vimba: https://www.alliedvision.com/en/products/software.html
+* Install and setup path: https://cdn.alliedvision.com/fileadmin/content/documents/products/software/software/Vimba/appnote/Vimba_installation_under_Linux.pdf
+* Install VimbaPython: https://github.com/alliedvision/VimbaPython
+
