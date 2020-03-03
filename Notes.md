@@ -19,6 +19,7 @@ Vimba:
 * Download Vimba: https://www.alliedvision.com/en/products/software.html
 * Install and setup path: https://cdn.alliedvision.com/fileadmin/content/documents/products/software/software/Vimba/appnote/Vimba_installation_under_Linux.pdf
 * Install VimbaPython: https://github.com/alliedvision/VimbaPython
-* sudo apt-get install libjasper-dev
-* sudo apt-get install libatlas-base-dev
+* Install OpenCV using "sudo apt install python3-opencv", not pip3
+* (sudo apt-get install libjasper-dev)?
+* (sudo apt-get install libatlas-base-dev)?
 
