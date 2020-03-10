@@ -1,6 +1,8 @@
 Camera LED modes:
 https://www.raspberrypi.org/forums/viewtopic.php?f=43&t=190314
 * In /boot/config.txt add line disable_camera_led=2
+* "If 2, the camera LED GPIO will go low on a frame start, and high on frame end."
+* We trigger on low->high = frame end.
 
 Change camera LED GPIO pin and mode in dt-blob:
 https://www.raspberrypi.org/documentation/configuration/pin-configuration.md
