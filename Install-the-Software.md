@@ -19,19 +19,19 @@ More detailed information on how to install a Raspberry Pi operating system imag
 
 **First boot:**
 
-Connect your Pi to a display, mouse, keyboard, and power. When the Pi first boots, you will be asked to complete a quick setup, before rebooting.
+Connect your Pi to a display, mouse, keyboard, and power. When the Pi first boots, you will be asked to complete a quick setup before rebooting.
 
 # Web App Interface
-Once you have installed and configured the Raspberry Pi OS, you can install the Web App Interface.
+Once you have installed and configured the Raspberry Pi OS, you can install the Web App Interface:
 
-**STEP 1 - Enable SPI and Camera**
+## **STEP 1 - Enable SPI and Camera**
 
 **Method 1:** Use the graphical tool "Raspberry Pi Configuration". This is found under Menu > Preferences > Raspberry Pi Configuration. Then you simply need to select the "Interfaces" tab and set SPI and Camera to "Enabled".
 
 **Method 2:** From the command line or Terminal window start by running `sudo raspi-config`. This will launch the raspi-config utility:
 - Select “Interfacing Options”.
-- Highlight the "SPI" option and activate "<Select>".
-- Select and activate "<Yes>".
-- Highlight and activate "<Ok>".
-- When prompted to reboot highlight and activate "<Yes>".
-- Repeat previous steps to enable the "Camera".
+- Highlight the "SPI" option and activate **Select**.
+- Select and activate **Yes**.
+- Highlight and activate **Ok**.
+- When prompted to reboot highlight and activate **Yes**.
+- Repeat the previous steps to enable the "Camera".
