@@ -55,14 +55,14 @@ Pillow 9.4.0
 ```
 **Method 1:** Use the terminal window and install each of the above libraries with `pip install`. Example: `pip install Flask==1.0.2`
 
-**Method 2:** Download [requiments.txt]() file and copy it into your Home folder on your Pi. Use the terminal window and install all the libraries with `pip install -r requirements.txt` 
+**Method 2:** Download [requirements.txt](https://github.com/wenzel-lab/open-microfluidics-workstation/blob/master/module-pi/requirements.txt) file and copy it into your Home folder on your Pi. Use the terminal window and install all the libraries with `pip install -r requirements.txt` 
 
 ## **STEP 3 - Run the Web App Interface**
 
-Download the [zip file](), copy it, and extract the web app folder into your Home folder.
+Download the [zip file](https://github.com/wenzel-lab/open-microfluidics-workstation/blob/master/module-pi/webapp.zip), copy it, and extract the web app folder into your Home folder.
 
 **Method 1:** Go to the web app folder and double click on `pi_webapp.py`. A programming editor will open the Python file, then run the code.
 
 **Method 2:** Use the terminal window, then `cd webapp` and `python pi_webapp.py`
 
-Use a browser and go to https://0.0.0.0:5000 to use the Web App Interface
+Use a browser and go to `https://0.0.0.0:5000` to use the Web App Interface
