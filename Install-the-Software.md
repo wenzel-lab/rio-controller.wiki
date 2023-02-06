@@ -35,3 +35,34 @@ Once you have installed and configured the Raspberry Pi OS, you can install the 
 - Highlight and activate **Ok**.
 - When prompted to reboot highlight and activate **Yes**.
 - Repeat the previous steps to enable the "Camera".
+
+## **STEP 2 - Install Libraries**
+
+The Python libraries that allow the Webb App Interface to work on your PI are the followings:
+
+```
+Flask 1.0.2
+Flask-socketio 4.3.2
+Werkzeug 0.14.1
+Jinja2 2.10
+Markupsafe 1.1.0
+itsdangerous 0.24
+eventlet 0.33.3
+spidev 3.6
+RPi.GPIO 0.7.1
+picamera 1.13
+Pillow 9.4.0
+```
+**Method 1:** Use the terminal window and install each of the above libraries with `pip install`. Example: `pip install Flask==1.0.2`
+
+**Method 2:** Download [requiments.txt]() file and copy it into your Home folder on your Pi. Use the terminal window and install all the libraries with `pip install -r requirements.txt` 
+
+## **STEP 3 - Run the Web App Interface**
+
+Download the [zip file](), copy it, and extract the web app folder into your Home folder.
+
+**Method 1:** Go to the web app folder and double click on `pi_webapp.py`. A programming editor will open the Python file, then run the code.
+
+**Method 2:** Use the terminal window, then `cd webapp` and `python pi_webapp.py`
+
+Use a browser and go to https://0.0.0.0:5000 to use the Web App Interface
