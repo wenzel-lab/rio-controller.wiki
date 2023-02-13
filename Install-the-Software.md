@@ -24,19 +24,31 @@ Connect your Pi to a display, mouse, keyboard, and power. When the Pi first boot
 # Web App Interface
 Once you have installed and configured the Raspberry Pi OS, you can install the Web App Interface:
 
-## **STEP 1 - Enable SPI and Camera**
+## **STEP 1 - Enable SSH, SPI, and Camera**
 
-**Method 1:** Use the graphical tool "Raspberry Pi Configuration". This is found under Menu > Preferences > Raspberry Pi Configuration. Then you simply need to select the "Interfaces" tab and set SPI and Camera to "Enabled".
+**Method 1:** Use the graphical tool "Raspberry Pi Configuration". This is found under Menu > Preferences > Raspberry Pi Configuration. Then you simply need to select the "Interfaces" tab and set SSH, SPI, and Camera to "Enabled".
 
 **Method 2:** From the command line or Terminal window start by running `sudo raspi-config`. This will launch the raspi-config utility:
 - Select “Interfacing Options”.
-- Highlight the "SPI" option and activate **Select**.
+- Highlight the "SSH" option and activate **Select**.
 - Select and activate **Yes**.
 - Highlight and activate **Ok**.
 - When prompted to reboot highlight and activate **Yes**.
-- Repeat the previous steps to enable the "Camera".
+- Repeat the previous steps to enable "SPI" and "Camera".
 
-## **STEP 2 - Install Libraries**
+## **STEP 2 - Edit config.txt**
+
+We need to edit the config file.
+
+`sudo nano /boot/config.txt`
+
+Add the following line to the end of the file.
+
+`disable_camera_led=2`
+
+Then save it with `CTL+O` > `Enter` > `CTL+X`, and reboot the system `sudo reboot`.
+
+## **STEP 3 - Install Libraries**
 
 The Python libraries that allow the Webb App Interface to work on your PI are the followings:
 
@@ -57,7 +69,13 @@ Pillow 9.4.0
 
 **Method 2:** Download [requirements.txt](https://github.com/wenzel-lab/open-microfluidics-workstation/blob/master/module-pi/requirements.txt) file and copy it into your Home folder on your Pi. Use the terminal window and install all the libraries with `pip install -r requirements.txt` 
 
-## **STEP 3 - Run the Web App Interface**
+## **STEP 4 - Plug in Camera**
+
+How to connect properly a Raspberry Pi camera and more information about the sensor can be found [here on the Raspberry Pi website](https://www.raspberrypi.com/documentation/accessories/camera.html)
+
+> Cameras are sensitive to static. Earth yourself prior to handling the PCB. A sink tap or similar should suffice if you don’t have an earthing strap.
+
+## **STEP 5 - Run the Web App Interface**
 
 Download the [zip file](https://github.com/wenzel-lab/open-microfluidics-workstation/blob/master/module-pi/webapp.zip), copy it, and extract the web app folder into your Home folder.
 
@@ -66,3 +84,21 @@ Download the [zip file](https://github.com/wenzel-lab/open-microfluidics-worksta
 **Method 2:** Use the terminal window, then `cd webapp` and `python pi_webapp.py`
 
 Use a browser and go to `https://0.0.0.0:5000` to use the Web App Interface
+
+## **STEP 6 - Run the Web App Interface on startup**
+
+Once the folder and Python files are in your Home folder, you can configure the Raspberry Pi to run the web app interface on startup.
+
+We need to edit the rc.local file.
+
+`sudo nano /etc/rc.local`
+
+Add the following line to the end of the file
+
+`sudo -H -u pi python3 /home/pi/webapp/pi_webapp.py &`
+
+Then save it with `CTL+O` > `Enter` > `CTL+X`, and reboot the system `sudo reboot`.
+
+Use a browser and go to `https://0.0.0.0:5000` to use the Web App Interface.
+
+> **NOTE:** While the program is running in the background, you will not be able to use the camera. First, you must kill the process related to the program. To identify the process (number of PID), use `ps aux`. Then, use `sudo kill 9 PID` where `PID` is the process. If you want to run the program again, repeat **STEP 5** or reboot the system. 
