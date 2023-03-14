@@ -21,8 +21,8 @@ More detailed information on installing a Raspberry Pi operating system image on
 
 Connect your Pi to a display, mouse, keyboard, and power. When the Pi first boots, you will be asked to complete a quick setup before rebooting.
 
-# Web App Interface
-Once you have installed and configured the Raspberry Pi OS, you can install the Web App Interface:
+# Web App
+Once you have installed and configured the Raspberry Pi OS, you can install the software:
 
 ## **STEP 1 - Enable SSH, SPI, and Camera**
 
@@ -52,7 +52,7 @@ How to connect properly a Raspberry Pi camera and more information about the sen
 
 ## **STEP 4 - Install Libraries**
 
-The Python libraries that allow the Webb App Interface to work on your PI are the followings:
+The Python libraries that allow the Webb App to work on your Pi are the followings:
 
 ```
 Flask 1.0.2
