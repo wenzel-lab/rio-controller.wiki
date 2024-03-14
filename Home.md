@@ -17,6 +17,8 @@ The aim is to create a prototype of a compact working station that is based on c
 # Installation
 [Build the Workstation]()
 
+Please note that our current implementation is based on compact, low-cost and scalable PIC microcontrollers that fit onto the Pi-hat modules. These cannot simply be programmed with a micro-USB cables. Instead, they need an [additional small hardware ICSP interface](https://www.digikey.com/en/product-highlight/m/microchip-technology/pickit-3-in-circuit-debugger-programmer) (or equivalent) to load new code onto the PIC microcontrollers.  
+
 [Install the Software](https://github.com/wenzel-lab/open-microfluidics-workstation/wiki/Install-the-Software)
 
 # Usage
